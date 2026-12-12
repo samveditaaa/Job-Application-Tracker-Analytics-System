@@ -24,3 +24,15 @@ Applications recorded in Interview status remain counted after subsequent status
 ## Author
 
 Samvedita Soumya
+
+## Web dashboard
+
+```bash
+streamlit run app.py
+```
+
+Features: company and role search, status and location filters, CSV export, interactive charts and application management.
+
+## Deploy
+
+On Streamlit Community Cloud select this repository, branch `main`, and entrypoint `app.py`. Hosted SQLite is shared and may reset; use fictional data only. For private production use, add authentication and durable per-user storage.
