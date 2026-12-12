@@ -1,13 +1,12 @@
-import sqlite3
+from database import get_connection
 import matplotlib.pyplot as plt
 
-DB_NAME = "job_tracker.db"
 
 
 def get_analytics_data():
     """Retrieve job application data for analysis."""
 
-    connection = sqlite3.connect(DB_NAME)
+    connection = get_connection()
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -38,7 +37,7 @@ def get_analytics_data():
     cursor.execute("""
         SELECT COUNT(*)
         FROM job_applications
-        WHERE status = 'Interview'
+        WHERE interviewed = 1
     """)
 
     interview_count = cursor.fetchone()[0]
@@ -84,7 +83,7 @@ def show_analytics():
         ) * 100
 
         print(
-            f"Interview Conversion Rate: "
+            f"Recorded Interview Conversion Rate: "
             f"{interview_rate:.2f}%"
         )
 
