@@ -1,84 +1,26 @@
-Markdown
+# Job Application Tracker & Analytics System
 
-# 💼 Job Application Tracker & Analytics System
+Python, SQLite and Matplotlib application for managing job applications.
 
-A Python and SQL-based application for tracking job applications, managing application statuses, and analyzing job search data.
+## Getting started
 
-## ✨ Features
-
-- Add job applications
-- View all applications
-- Update application status
-- Delete applications
-- Store data using SQLite
-- View job application analytics
-- Find the most applied job role
-- Calculate interview conversion rate
-- Visualize application status using charts
-
-## 🛠️ Technologies Used
-
-- Python
-- SQLite
-- SQL
-- Matplotlib
-
-## 📂 Project Structure
-
-```text
-Job-Application-Tracker-Analytics-System/
-│
-├── main.py
-├── database.py
-├── analytics.py
-├── requirements.txt
-└── README.md
-▶️ How to Run
-Install the required library:
-
-Bash
-
+```bash
 pip install -r requirements.txt
-Run the project:
-
-Bash
-
 python main.py
-🧠 SQL Concepts Used
-CREATE TABLE
+```
 
-INSERT
+## Features
 
-SELECT
+- Add, view, update and delete applications.
+- Input validation and deletion confirmation.
+- Persistent SQLite storage beside the source files.
+- Status counts, most applied role and recorded interview conversion rate.
+- Matplotlib status visualization.
 
-UPDATE
+## Interview analytics
 
-DELETE
+Applications recorded in Interview status remain counted after subsequent status changes. Existing databases are migrated without deleting records. Unrecorded historical interviews cannot be reconstructed.
 
-ORDER BY
+## Author
 
-GROUP BY
-
-COUNT()
-
-📊 Analytics
-The application provides:
-
-Total job applications
-
-Applications by status
-
-Most applied job role
-
-Interview conversion rate
-
-Bar chart visualization
-
-👩‍💻 Author
 Samvedita Soumya
-
-
-
-### Commit message:
-```text
-Update README
