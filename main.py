@@ -33,24 +33,20 @@ def add_new_application():
         "4": "Selected"
     }
 
-    status = status_options.get(
-        status_choice,
-        "Applied"
-    )
+    status = status_options.get(status_choice)
+    if status is None:
+        print("Invalid status choice.")
+        return
 
     salary = input(
         "Expected Salary (optional): "
     )
 
-    add_application(
-        company,
-        job_role,
-        location,
-        application_date,
-        status,
-        salary
-    )
-
+    try:
+        add_application(company, job_role, location, application_date, status, salary)
+    except ValueError as error:
+        print(f"Invalid input: {error}")
+        return
     print("\nApplication added successfully!")
 
 
@@ -101,17 +97,18 @@ def change_application_status():
         "4": "Selected"
     }
 
-    new_status = status_options.get(
-        choice,
-        "Applied"
-    )
+    new_status = status_options.get(choice)
+    if new_status is None:
+        print("Invalid status choice.")
+        return
 
-    update_status(
-        application_id,
-        new_status
-    )
-
-    print("\nStatus updated successfully!")
+    if not application_id.isdecimal() or int(application_id) < 1:
+        print("Invalid application ID.")
+        return
+    if update_status(int(application_id), new_status):
+        print("Status updated successfully!")
+    else:
+        print("Application not found.")
 
 
 def remove_application():
@@ -120,9 +117,13 @@ def remove_application():
         "\nEnter Application ID to delete: "
     )
 
-    delete_application(application_id)
-
-    print("\nApplication deleted successfully!")
+    if not application_id.isdecimal() or int(application_id) < 1:
+        print("Invalid application ID.")
+        return
+    if input("Confirm deletion (y/N): ").strip().lower() != "y":
+        print("Deletion cancelled.")
+        return
+    print("Application deleted successfully!" if delete_application(int(application_id)) else "Application not found.")
 
 
 def main():
